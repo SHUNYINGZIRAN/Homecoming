@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>开源数据 · 归家 Heritage Homeward</title>
+    <title>开源数据 · Heritage Homeward</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
@@ -241,6 +241,7 @@
             font-weight: 600;
             color: var(--text-primary);
             z-index: 2;
+            font-variant-numeric: tabular-nums;
         }
 
         .progress-label {
@@ -603,9 +604,9 @@
             </div>
             <div class="quality-grid">
                 <div class="quality-item">
-                    <div class="progress-ring"
-                        style="background: conic-gradient(#4ade80 0deg 324deg, #2a2a2a 324deg 360deg);">
-                        <span class="progress-value">90%</span>
+                    <div class="progress-ring" data-value="90" data-color="#4ade80"
+                        style="background: conic-gradient(#4ade80 0deg 0deg, #2a2a2a 0deg 360deg);">
+                        <span class="progress-value">0%</span>
                     </div>
                     <div>
                         <div class="progress-label">已验证条目</div>
@@ -613,9 +614,9 @@
                     </div>
                 </div>
                 <div class="quality-item">
-                    <div class="progress-ring"
-                        style="background: conic-gradient(#fbbf24 0deg 72deg, #2a2a2a 72deg 360deg);">
-                        <span class="progress-value">20%</span>
+                    <div class="progress-ring" data-value="20" data-color="#fbbf24"
+                        style="background: conic-gradient(#fbbf24 0deg 0deg, #2a2a2a 0deg 360deg);">
+                        <span class="progress-value">0%</span>
                     </div>
                     <div>
                         <div class="progress-label">待审阅条目</div>
@@ -623,9 +624,9 @@
                     </div>
                 </div>
                 <div class="quality-item">
-                    <div class="progress-ring"
-                        style="background: conic-gradient(#60a5fa 0deg 288deg, #2a2a2a 288deg 360deg);">
-                        <span class="progress-value">80%</span>
+                    <div class="progress-ring" data-value="80" data-color="#60a5fa"
+                        style="background: conic-gradient(#60a5fa 0deg 0deg, #2a2a2a 0deg 360deg);">
+                        <span class="progress-value">0%</span>
                     </div>
                     <div>
                         <div class="progress-label">文献引用完整度</div>
@@ -800,10 +801,69 @@
     <!-- ═══════════ 页脚条 ═══════════ -->
     <div class="stripe footer-stripe">
         <div class="stripe-content">
-            <span>归家 · Heritage Homeward — 社区驱动的非营利知识库</span>
-            <span>内容以 CC BY-SA 4.0 许可发布 · <a href="#">法律声明</a> · <a href="#">联络我们</a></span>
+            <span>归乡 · Heritage Homeward — 社区驱动的非营利知识库</span>
+            <span>内容以 CC BY-SA 4.0 许可发布 · <a href="法律声明.html">法律声明</a> · <a href="联络我们.html">联络我们</a></span>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const rings = document.querySelectorAll('.progress-ring');
+            if (!rings.length) return;
+
+            const DURATION = 1800;
+            const easeInOutCubic = function (t) {
+                return t < 0.5
+                    ? 4 * t * t * t
+                    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            };
+
+            function animateRing(ring) {
+                if (ring.dataset.animated) return;
+                ring.dataset.animated = '1';
+
+                const target = Number(ring.dataset.value) || 0;
+                const color = ring.dataset.color || '#b8963c';
+                const valueEl = ring.querySelector('.progress-value');
+                const startTime = performance.now();
+
+                function frame(now) {
+                    const t = Math.min((now - startTime) / DURATION, 1);
+                    const current = target * easeInOutCubic(t);
+                    const deg = current * 3.6;
+
+                    ring.style.background =
+                        'conic-gradient(' + color + ' 0deg ' + deg + 'deg, #2a2a2a ' + deg + 'deg 360deg)';
+                    valueEl.textContent = Math.round(current) + '%';
+
+                    if (t < 1) {
+                        requestAnimationFrame(frame);
+                    } else {
+                        const finalDeg = target * 3.6;
+                        ring.style.background =
+                            'conic-gradient(' + color + ' 0deg ' + finalDeg + 'deg, #2a2a2a ' + finalDeg + 'deg 360deg)';
+                        valueEl.textContent = target + '%';
+                    }
+                }
+
+                requestAnimationFrame(frame);
+            }
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            animateRing(entry.target);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.35 });
+                rings.forEach(function (ring) { observer.observe(ring); });
+            } else {
+                rings.forEach(animateRing);
+            }
+        })();
+    </script>
 
 </body>
 

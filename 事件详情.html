@@ -91,6 +91,13 @@
       border: 1px solid #5a2a2a;
     }
 
+    .badge-treaty {
+      background: #1a2a3acc;
+      color: #6fb1f2;
+      border: 1px solid #2a4a6a;
+    }
+
+
     .image-placeholder {
       background: linear-gradient(135deg, #1a1c20, #111317, #1a1a14);
       border: 1px solid #1e2025;
@@ -167,7 +174,7 @@
     class="border-b border-gray-800 px-4 md:px-6 py-3 flex justify-between items-center bg-[#0b0d0f] z-30 sticky top-0">
     <div class="flex items-center space-x-2 md:space-x-3">
       <a href="index.html" class="text-lg md:text-xl serif text-gold hover:opacity-80 transition">
-        <i class="fas fa-archway mr-1 md:mr-2"></i>归家 · Heritage Homeward
+        <i class="fas fa-archway mr-1 md:mr-2"></i>归乡 · Heritage Homeward
       </a>
     </div>
     <nav class="hidden md:flex space-x-4 md:space-x-6 text-sm text-gray-400">
@@ -210,7 +217,8 @@
   </main>
 
   <footer class="border-t border-gray-800 px-6 py-4 text-center text-xs text-gray-600 mt-auto">
-    <p>☆ 数据持续补充，欢迎贡献文献与坐标。 <a href="#" class="text-gold underline">如何参与开源贡献 →</a></p>
+    <p>☆ 数据持续补充，欢迎贡献文献与坐标。 <a href="如何参与开源贡献.html" target="_blank" rel="noopener noreferrer"
+        class="text-gold underline">如何参与开源贡献 →</a></p>
   </footer>
 
   <script>
@@ -262,6 +270,18 @@
           { year: '1907年', event: '斯坦因掠走大量经卷运至英国', detail: '英籍探险家斯坦因以极低价格从王圆箓手中骗购大量经卷和绘画，运回英国后分藏于大英图书馆和大英博物馆。' },
           { year: '1908年', event: '伯希和掠走精华部分运至法国', detail: '法国汉学家伯希和随后赶来，利用其深厚的汉学功底挑选了最具学术价值的精华部分，运至巴黎国家图书馆。' }
         ]
+      },
+      {
+        id: 11, name: '1970年UNESCO公约', category: '国际公约', eraYear: 1970, status: 'treaty', imageIcon: 'fa-handshake',
+        timeline: [
+          { year: '1970', event: 'UNESCO《关于禁止和防止非法进出口文化财产和非法转让其所有权的方法的公约》', detail: '联合国教科文组织于1970年11月第十四届大会上通过该公约，为各国追索非法流失文物提供了国际法框架。公约要求缔约国采取措施禁止和防止文化财产非法进出口及非法转让所有权，并促进流失文物的返还与国际合作。至今已有140多个国家批准加入，是文化遗产保护领域最重要的国际公约之一。' }
+        ]
+      },
+      {
+        id: 12, name: '1995年UNIDROIT公约', category: '国际公约', eraYear: 1995, status: 'treaty', imageIcon: 'fa-handshake',
+        timeline: [
+          { year: '1995', event: 'UNIDROIT《关于被盗或非法出口文物的公约》', detail: '国际统一私法协会于1995年6月24日在罗马通过该公约，进一步细化了对被盗文物和非法出口文物的追索规则。公约就被盗文物的返还、善意取得人的补偿、诉讼时效及善意购买人的搜寻义务等作出具体规定，弥补了1970年UNESCO公约在私法领域的不足，为文物返还提供了更为细化的法律依据。' }
+        ]
       }
     ];
 
@@ -288,11 +308,13 @@
     function getStatusLabel(s) {
       if (s === 'returned') return '已归国';
       if (s === 'disputed') return '争议中';
+      if (s === 'treaty') return '国际公约';
       return '未申索';
     }
     function getBadgeClass(s) {
       if (s === 'returned') return 'badge-returned';
       if (s === 'disputed') return 'badge-disputed';
+      if (s === 'treaty') return 'badge-treaty';
       return 'badge-unclaimed';
     }
 

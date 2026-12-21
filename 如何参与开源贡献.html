@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>如何参与开源贡献 · 归乡 Heritage Homeward</title>
+    <meta name="description" content="如何参与归乡 · Heritage Homeward 开源贡献：贡献类型、数据规范、引用要求、审阅流程、署名与社区准则。" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --bg-deep: #0b0d0f;
+            --bg-card: #111317;
+            --bg-elevated: #16191e;
+            --gold: #d4af37;
+            --gold-dim: #b8963c;
+            --gold-pale: #f7e7c8;
+            --text-primary: #e5e3db;
+            --text-secondary: #cfc0a9;
+            --text-muted: #9a9484;
+            --text-dim: #6b6560;
+            --border-subtle: #2a2a2a;
+            --border-mid: #3a3832;
+            --green-accent: #4ade80;
+            --amber-accent: #fbbf24;
+            --red-accent: #f87171;
+            --blue-accent: #60a5fa;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif;
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.75;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            letter-spacing: 0.3px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-y: scroll;
+        }
+
+        .serif {
+            font-family: 'Noto Serif SC', 'STSong', 'Songti SC', 'SimSun', serif;
+        }
+
+        a {
+            color: var(--gold-dim);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        /* ═══════════ 主容器 ═══════════ */
+        main {
+            flex: 1;
+            max-width: 880px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 5rem 1.5rem 3rem;
+        }
+
+        /* ═══════════ 页面头部 ═══════════ */
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .page-header .icon-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.25) 0%, rgba(184, 150, 60, 0.06) 70%);
+            border: 1.5px solid rgba(212, 175, 55, 0.35);
+            margin-bottom: 1.4rem;
+            font-size: 1.9rem;
+            color: var(--gold);
+        }
+
+        .page-header h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(1.9rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--gold-pale);
+            letter-spacing: 3px;
+            line-height: 1.3;
+            margin-bottom: 0.7rem;
+        }
+
+        .page-header h1 .accent {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .page-header .tagline {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .page-header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--gold-dim);
+            margin: 1.8rem auto 0;
+            border-radius: 1px;
+            opacity: 0.7;
+        }
+
+        .meta-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 1.4rem;
+        }
+
+        .meta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 2rem;
+            padding: 0.3rem 0.85rem;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .meta-badge i {
+            color: var(--gold-dim);
+            font-size: 0.75rem;
+        }
+
+        /* ═══════════ 顶部提示块 ═══════════ */
+        .notice {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-mid);
+            border-left: 3px solid var(--gold-dim);
+            border-radius: 0.75rem;
+            padding: 1.4rem 1.7rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .notice p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.85;
+        }
+
+        .notice p+p {
+            margin-top: 0.7rem;
+        }
+
+        .notice strong {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ═══════════ 目录 ═══════════ */
+        .toc {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.9rem;
+            padding: 1.4rem 1.6rem;
+            margin-bottom: 3rem;
+        }
+
+        .toc-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .toc-title i {
+            color: var(--gold-dim);
+        }
+
+        .toc-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.5rem 1.2rem;
+            list-style: none;
+        }
+
+        .toc-links a {
+            display: flex;
+            align-items: baseline;
+            gap: 0.55rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.22rem 0;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .toc-links a:hover {
+            color: var(--gold);
+            transform: translateX(2px);
+        }
+
+        .toc-links .toc-num {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            min-width: 1.4rem;
+        }
+
+        /* ═══════════ 条款卡片 ═══════════ */
+        section.clause {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        section.clause::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold-dim) 0%, rgba(184, 150, 60, 0.12) 100%);
+        }
+
+        section.clause:hover {
+            border-color: var(--border-mid);
+            box-shadow: 0 0 24px rgba(184, 150, 60, 0.08);
+        }
+
+        .clause-title {
+            display: flex;
+            align-items: baseline;
+            gap: 0.7rem;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold-pale);
+            letter-spacing: 1px;
+            margin-bottom: 1.1rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .clause-title .num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gold-dim);
+            letter-spacing: 1px;
+            flex-shrink: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .clause-title i {
+            color: var(--gold-dim);
+            font-size: 1rem;
+        }
+
+        section.clause p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.85;
+        }
+
+        section.clause p+p {
+            margin-top: 0.75rem;
+        }
+
+        section.clause strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        section.clause em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        /* ═══════════ 指引列表 ═══════════ */
+        .guide-list {
+            list-style: none;
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .guide-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .guide-list li i {
+            flex-shrink: 0;
+            color: var(--gold-dim);
+            font-size: 0.72rem;
+            margin-top: 0.65rem;
+        }
+
+        .guide-list li .k {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* ═══════════ 贡献类型卡片 ═══════════ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.75rem;
+            padding: 1.1rem 1.15rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--gold-dim);
+            color: var(--text-primary);
+            box-shadow: 0 0 18px rgba(184, 150, 60, 0.12);
+            text-decoration: none;
+        }
+
+        .contact-card .icon {
+            flex-shrink: 0;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-dim);
+            font-size: 0.95rem;
+        }
+
+        .contact-card h3 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.4px;
+            margin-bottom: 0.2rem;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .contact-card p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* ═══════════ 字段规范表格 ═══════════ */
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.55rem;
+            margin-top: 1rem;
+        }
+
+        .field-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 0.8rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.6rem;
+            padding: 0.7rem 0.95rem;
+            font-size: 0.84rem;
+            line-height: 1.7;
+        }
+
+        .field-item .field-name {
+            color: var(--gold-dim);
+            font-weight: 600;
+            font-family: 'Noto Serif SC', serif;
+            letter-spacing: 0.4px;
+        }
+
+        .field-item .field-desc {
+            color: var(--text-secondary);
+        }
+
+        .field-item .field-desc .req {
+            color: var(--amber-accent);
+            font-size: 0.72rem;
+            margin-left: 0.35rem;
+        }
+
+        /* ═══════════ 步骤条 ═══════════ */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            margin-top: 1.2rem;
+        }
+
+        .process-step {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.7rem;
+            padding: 1rem 1.1rem;
+        }
+
+        .process-step .step-num {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold-dim);
+            letter-spacing: 1px;
+            margin-bottom: 0.35rem;
+        }
+
+        .process-step h4 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .process-step p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* ═══════════ 状态标签 ═══════════ */
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            font-size: 0.72rem;
+            padding: 0.18rem 0.75rem;
+            border-radius: 2rem;
+            border: 1px solid transparent;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .tag-green {
+            background: rgba(74, 222, 128, 0.1);
+            color: var(--green-accent);
+            border-color: rgba(74, 222, 128, 0.28);
+        }
+
+        .tag-amber {
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--amber-accent);
+            border-color: rgba(251, 191, 36, 0.28);
+        }
+
+        .tag-blue {
+            background: rgba(96, 165, 250, 0.1);
+            color: var(--blue-accent);
+            border-color: rgba(96, 165, 250, 0.28);
+        }
+
+        /* ═══════════ 常见问题 ═══════════ */
+        .faq-list {
+            list-style: none;
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .faq-item {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.7rem;
+            padding: 1rem 1.15rem;
+        }
+
+        .faq-item h4 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+            font-family: 'Noto Serif SC', serif;
+            letter-spacing: 0.3px;
+        }
+
+        .faq-item p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ═══════════ 结尾闭环 ═══════════ */
+        .closing-cta {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-mid);
+            border-radius: 0.9rem;
+            padding: 1.8rem 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .closing-cta h2 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold-pale);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .closing-cta p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 560px;
+            margin: 0 auto 1.2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--gold-dim);
+            color: #0b0d0f;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: background 0.25s, box-shadow 0.25s;
+            white-space: nowrap;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: #0b0d0f;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            border: 1px solid var(--border-mid);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            transition: border-color 0.2s, background 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold-dim);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        /* ═══════════ 页脚 ═══════════ */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 1.6rem 1.5rem;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            letter-spacing: 0.3px;
+            max-width: 880px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        footer a:hover {
+            color: var(--gold-dim);
+        }
+
+        footer p+p {
+            margin-top: 0.45rem;
+        }
+
+        /* ═══════════ 响应式 ═══════════ */
+        @media (max-width: 560px) {
+            main {
+                padding: 2.5rem 1rem 3rem;
+            }
+
+            section.clause {
+                padding: 1.4rem 1.15rem;
+            }
+
+            .clause-title {
+                font-size: 1.05rem;
+                gap: 0.5rem;
+            }
+
+            .notice {
+                padding: 1.1rem 1.2rem;
+            }
+
+            .toc {
+                padding: 1.1rem 1.1rem;
+            }
+
+            .field-item {
+                grid-template-columns: 1fr;
+                gap: 0.2rem;
+            }
+
+            .closing-cta {
+                padding: 1.4rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════ 主体内容 ═══════════ -->
+    <main>
+
+        <!-- 页面头部 -->
+        <header class="page-header">
+            <div class="icon-circle" aria-hidden="true">
+                <i class="fas fa-code-branch"></i>
+            </div>
+            <h1 class="serif">如何参与<span class="accent">开源贡献</span></h1>
+            <p class="tagline">
+                每一份文献、每一次审阅、每一次修正，都在为流失文物铺就归途。
+            </p>
+            <div class="meta-badges">
+                <span class="meta-badge"><i class="fab fa-creative-commons" aria-hidden="true"></i> CC BY-SA 4.0</span>
+                <span class="meta-badge"><i class="fas fa-users" aria-hidden="true"></i> 社区驱动 · 非营利</span>
+                <span class="meta-badge"><i class="fas fa-clock" aria-hidden="true"></i> 一般 14 个工作日内反馈</span>
+            </div>
+        </header>
+
+        <!-- 顶部提示 -->
+        <div class="notice" role="note">
+            <p>
+                <strong>先说明三件事：</strong>本项目是社区驱动的非营利知识库，不代表任何政府或文博机构立场；所有贡献内容将以 <strong>CC BY-SA 4.0</strong> 许可发布；我们基于可追溯的公开来源，尊重多元历史记忆，不煽动民族或国家对立。
+            </p>
+            <p>
+                你不需要是学者，也不需要会写代码。只要能提供一条可靠的来源、修正一个坐标、指出一处存疑，就已经在参与。
+            </p>
+            <p>
+                参与前请先阅读 <a href="法律声明.html#s8">法律声明第 08 条“用户贡献与社区准则”</a>，了解你提交内容所适用的许可与责任约定。
+            </p>
+        </div>
+
+        <!-- 目录 -->
+        <nav class="toc" aria-label="页面目录">
+            <div class="toc-title">
+                <i class="fas fa-list-ul" aria-hidden="true"></i> 页面目录
+            </div>
+            <ul class="toc-links">
+                <li><a href="#s1"><span class="toc-num">01</span> 你可以贡献什么</a></li>
+                <li><a href="#s2"><span class="toc-num">02</span> 贡献前须知</a></li>
+                <li><a href="#s3"><span class="toc-num">03</span> 数据规范与引用要求</a></li>
+                <li><a href="#s4"><span class="toc-num">04</span> 审阅与发布流程</a></li>
+                <li><a href="#s5"><span class="toc-num">05</span> 署名、许可与社区准则</a></li>
+                <li><a href="#s6"><span class="toc-num">06</span> 从 GitHub 开始</a></li>
+                <li><a href="#s7"><span class="toc-num">07</span> 常见问题</a></li>
+            </ul>
+        </nav>
+
+        <!-- 01 -->
+        <section class="clause" id="s1">
+            <h2 class="clause-title"><span class="num">01</span> 你可以贡献什么</h2>
+            <p>
+                贡献不限于写代码。以下六类工作，任何一类都对项目有实际帮助：
+            </p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="icon"><i class="fas fa-plus-circle" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>提交文物条目</h3>
+                        <p>发现尚未收录的流失文物？提供名称、年代、原属地、现藏地与来源，经社区审阅后加入数据库。</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="icon"><i class="fas fa-file-alt" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>贡献文献来源</h3>
+                        <p>为已有条目补充学术论文、档案编号、机构目录或新闻报道，完善引用链。</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>审阅与核实</h3>
+                        <p>协助核实数据准确性，标注存疑条目，复核状态标签与时间节点。</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="icon"><i class="fas fa-map-pin" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>修正数据与坐标</h3>
+                        <p>更正原属地或现藏地坐标、年代、材质、类别等结构化字段。</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="icon"><i class="fas fa-code" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>改进前端与工具</h3>
+                        <p>优化地图交互、时间轴、检索与无障碍体验，或改进数据处理脚本。</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="icon"><i class="fas fa-language" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>翻译与传播</h3>
+                        <p>将条目与界面翻译为更多语言，或把项目分享给相关社群与课堂。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="clause" id="s2">
+            <h2 class="clause-title"><span class="num">02</span> 贡献前须知</h2>
+            <p>
+                以下几条能显著提高你的贡献被顺利采纳的概率：
+            </p>
+            <ul class="guide-list">
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">先查重：</span>提交前先在<a href="文物库.html">文物库</a>或<a href="流失地图.html">流失地图</a>中搜索，避免重复条目。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">每条主张都要有来源：</span>没有可追溯来源的描述，审阅阶段通常会被要求补充或暂缓合并。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">描述性语言，不裁定历史：</span>使用“据……记载”“社区依据公开资料归类为……”等表述，避免断言式定性。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">不上传未授权影像：</span>如无法确认授权状态，请只提供来源链接，不要直接上传图片。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">不提交个人敏感信息：</span>包括他人身份证号、住址、私人联系方式等。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">一次一个主题：</span>一个 Issue 或 PR 只处理一件事，便于审阅与回溯。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">接受编辑与合并：</span>社区可能对措辞、字段或结构作出调整，你会在更新日志中看到处理结果。</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 03 -->
+        <section class="clause" id="s3">
+            <h2 class="clause-title"><span class="num">03</span> 数据规范与引用要求</h2>
+            <p>
+                文物条目采用结构化字段。带 <span style="color:var(--amber-accent);font-size:0.78rem;">必备</span> 标记的字段为提交时至少需要提供的内容；其余可留待社区补充。
+            </p>
+            <div class="field-grid">
+                <div class="field-item">
+                    <span class="field-name">名称</span>
+                    <span class="field-desc">文物常用名，可附原文名或英文名。<span class="req">必备</span></span>
+                </div>
+                <div class="field-item">
+                    <span class="field-name">类别</span>
+                    <span class="field-desc">青铜器 / 书画 / 雕塑石刻 / 陶瓷 / 文献典籍 / 金银器 等。<span class="req">必备</span></span>
+                </div>
+                <div class="field-item">
+                    <span class="field-name">年代</span>
+                    <span class="field-desc">朝代或公元纪年；建议同时提供可排序的年代数值。<span class="req">必备</span></span>
+                </div>
+                <div class="field-item">
+                    <span class="field-name">材质</span>
+                    <span class="field-desc">如红铜、绢本设色、大理石、纸本墨书等。</span>
+                </div>
+                <div class="field-item">
+                    <span class="field-name">原属地</span>
+                    <span class="field-desc">名称 + 经纬度坐标，精确到遗址或城市级别。<span class="req">必备</span></span>
+                </div>
+                <div class="field-item">
+                    <span class="field-name">现藏地</span>
+                    <span class="field-desc">机构名称 + 城市 + 坐标；若下落不明，注明“下落不明”。<span class="req">必备</span></span>
+                </div>
+                <div class="field-item">
+                    <span class="field-name">流失事件</span>
+                    <span class="field-desc">时间 + 方式（战争、殖民掠夺、盗凿、非法交易等）+ 简要说明。<span class="req">必备</span></span>
+                </div>
+                <div class="field-item">
+                    <span class="field-name">状态</span>
+                    <span class="field-desc">已归国 / 争议中 / 未申索，按社区依据公开资料的阶段判断归类。<span class="req">必备</span></span>
+                </div>
+                <div class="field-item">
+                    <span class="field-name">描述</span>
+                    <span class="field-desc">2–5 句中性说明，交代文物特征与流转脉络。</span>
+                </div>
+                <div class="field-item">
+                    <span class="field-name">来源</span>
+                    <span class="field-desc">至少一条可访问的来源链接或文献信息。<span class="req">必备</span></span>
+                </div>
+                <div class="field-item">
+                    <span class="field-name">影像授权</span>
+                    <span class="field-desc">如附影像，请注明授权状态与权利人；未确认授权时请仅提供链接。</span>
+                </div>
+            </div>
+
+            <p style="margin-top:1.2rem;">
+                <strong>引用格式建议：</strong>
+            </p>
+            <ul class="guide-list">
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">机构目录：</span>机构名. 条目名. 目录编号. 访问日期. URL.</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">学术文献：</span>作者. 题名. 期刊或出版社, 年份. 页码或 DOI.</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">档案记录：</span>档案机构. 档号. 题名. 日期.</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">新闻报道：</span>媒体名. 标题. 发布日期. URL.</span>
+                </li>
+            </ul>
+
+            <div class="tag-row">
+                <span class="tag tag-green"><i class="fas fa-check" aria-hidden="true"></i> 已归国</span>
+                <span class="tag tag-amber"><i class="fas fa-scale-balanced" aria-hidden="true"></i> 争议中</span>
+                <span class="tag tag-blue"><i class="fas fa-hourglass-half" aria-hidden="true"></i> 未申索</span>
+            </div>
+            <p style="color:var(--text-dim);font-size:0.78rem;margin-top:0.8rem;">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                状态标签为描述性归类，不代表任何机构立场或最终结论；如你有新证据，欢迎提交更正。
+            </p>
+        </section>
+
+        <!-- 04 -->
+        <section class="clause" id="s4">
+            <h2 class="clause-title"><span class="num">04</span> 审阅与发布流程</h2>
+            <p>
+                所有贡献都会经过社区审阅，以确保来源可追溯、表述中立、字段完整。一般流程如下：
+            </p>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-num">STEP 01</div>
+                    <h4>提交</h4>
+                    <p>通过 GitHub Issue / PR 或邮件提交，附上字段与来源。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">STEP 02</div>
+                    <h4>自动检查</h4>
+                    <p>检查格式、重复条目、链接可访问性与必填字段。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">STEP 03</div>
+                    <h4>社区初审</h4>
+                    <p>核对内容、语气与来源，必要时请提交者补充材料。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">STEP 04</div>
+                    <h4>交叉核实</h4>
+                    <p>由至少一位非提交者复核，涉及争议条目会邀请领域贡献者参与。</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">STEP 05</div>
+                    <h4>合并与记录</h4>
+                    <p>合并发布，并在更新日志中记录贡献者署名与处理结果。</p>
+                </div>
+            </div>
+            <p style="margin-top:1.2rem;">
+                我们会在合理期限内反馈，一般不超过 <em>14 个工作日</em>。涉及版权、名誉与安全的事项会优先处理。
+            </p>
+        </section>
+
+        <!-- 05 -->
+        <section class="clause" id="s5">
+            <h2 class="clause-title"><span class="num">05</span> 署名、许可与社区准则</h2>
+            <ul class="guide-list">
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">许可：</span>你提交的内容将以 <strong>CC BY-SA 4.0</strong> 许可发布，允许他人署名、相同方式共享与再分发。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">署名：</span>我们会在贡献记录与更新日志中保留你的署名；你可以选择匿名或使用化名。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">权利保证：</span>你保证所提交内容拥有合法权利，或已获得权利人许可，不侵犯他人著作权、隐私权与名誉权。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">禁止内容：</span>虚假或伪造信息、煽动仇恨与民族对立、人身攻击、未经授权的他人隐私信息、侵权影像，以及任何违法内容。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">善意与尊重：</span>讨论对事不对人；对历史叙述的分歧，请以来源与证据回应，而非以立场压人。</span>
+                </li>
+                <li>
+                    <i class="fas fa-circle" aria-hidden="true"></i>
+                    <span><span class="k">争议处理：</span>如对某条目存在分歧，社区可标注“存疑”并保留多方来源，待进一步证据后再行更新。</span>
+                </li>
+            </ul>
+            <p style="color:var(--text-dim);font-size:0.78rem;margin-top:1rem;">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                完整约定见 <a href="法律声明.html#s8">法律声明第 08 条</a> 与 <a href="法律声明.html#s4">第 04 条</a>。
+            </p>
+        </section>
+
+        <!-- 06 -->
+        <section class="clause" id="s6">
+            <h2 class="clause-title"><span class="num">06</span> 从 GitHub 开始</h2>
+            <p>
+                项目代码与数据托管在 GitHub。即使不熟悉 Git，也可以通过 Issue 提交信息，由维护者协助合并。
+            </p>
+            <div class="contact-grid">
+                <a href="https://github.com/SHUNYINGZIRAN/Homecoming.git" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <div class="icon"><i class="fab fa-github" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>访问 GitHub 仓库</h3>
+                        <p>查看代码、数据结构与 LICENSE 文件。</p>
+                    </div>
+                </a>
+                <a href="https://github.com/SHUNYINGZIRAN/Homecoming.git" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <div class="icon"><i class="fas fa-bug" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>提交 Issue</h3>
+                        <p>报告数据问题、建议新功能，或提交一条文物条目。</p>
+                    </div>
+                </a>
+                <a href="https://github.com/SHUNYINGZIRAN/Homecoming.git" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <div class="icon"><i class="fas fa-code-branch" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>发起 Pull Request</h3>
+                        <p>直接修改数据文件或前端代码，附上来源与说明。</p>
+                    </div>
+                </a>
+                <a href="https://github.com/SHUNYINGZIRAN/Homecoming.git" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <div class="icon"><i class="fas fa-comments" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>参与 Discussions</h3>
+                        <p>讨论方法论、来源核实与跨语言协作。</p>
+                    </div>
+                </a>
+            </div>
+            <p style="margin-top:1.2rem;">
+                如果你更习惯邮件，也可以把条目与来源发送至 <a href="mailto:data@heritage-homeward.org">data@heritage-homeward.org</a>，我们会在审阅后录入。
+            </p>
+        </section>
+
+        <!-- 07 -->
+        <section class="clause" id="s7">
+            <h2 class="clause-title"><span class="num">07</span> 常见问题</h2>
+            <ul class="faq-list">
+                <li class="faq-item">
+                    <h4>我不是学者，也可以贡献吗？</h4>
+                    <p>可以。项目欢迎任何关心文化血脉的普通人。你提供的来源会被社区核实，署名也会保留。</p>
+                </li>
+                <li class="faq-item">
+                    <h4>不会用 GitHub 怎么办？</h4>
+                    <p>通过邮件提交即可，格式不必完美，只要来源清晰。维护者会协助整理为结构化条目。</p>
+                </li>
+                <li class="faq-item">
+                    <h4>提交后多久会有反馈？</h4>
+                    <p>一般不超过 14 个工作日。涉及版权、名誉与安全的事项会优先处理。</p>
+                </li>
+                <li class="faq-item">
+                    <h4>我的贡献会被署名吗？</h4>
+                    <p>会。署名将出现在贡献记录与更新日志中；你也可以选择匿名或使用化名。</p>
+                </li>
+                <li class="faq-item">
+                    <h4>能否撤回或删除我的贡献？</h4>
+                    <p>由于内容以 CC BY-SA 4.0 发布，已合并内容可能被他人继续使用。但我们尊重你的意愿，可在合理范围内移除署名或下架相关内容，请通过<a href="联络我们.html">联络我们</a>说明。</p>
+                </li>
+                <li class="faq-item">
+                    <h4>影像必须由我拍摄吗？</h4>
+                    <p>不一定。你可以提供公有领域影像、机构授权影像或开放许可照片的链接；无法确认授权时，请只提供链接而不直接上传。</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 结尾闭环 -->
+        <div class="closing-cta">
+            <h2>仍有问题，或不确定从哪里开始？</h2>
+            <p>
+                欢迎先与我们聊聊。无论是选题、来源核实还是提交格式，都可以在动手前确认。
+            </p>
+            <div class="cta-buttons">
+                <a href="联络我们.html" class="btn-gold">
+                    <i class="fas fa-envelope-open-text" aria-hidden="true"></i> 联络我们
+                </a>
+                <a href="文物库.html" class="btn-outline">
+                    <i class="fas fa-database" aria-hidden="true"></i> 先看看文物库
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ═══════════ 页脚（与法律声明页一致） ═══════════ -->
+    <footer>
+        <p>
+            &copy; 归乡 · Heritage Homeward &mdash; 记录世界流失文物 &nbsp;|&nbsp;
+            内容以 <a href="法律声明.html#s4">CC BY-SA 4.0</a> 许可发布 &nbsp;|&nbsp;
+            <a href="法律声明.html">法律声明</a>
+        </p>
+        <p>
+            本网站为社区驱动的非营利知识库，不代表任何政府或文博机构立场。
+        </p>
+    </footer>
+
+</body>
+
+</html>

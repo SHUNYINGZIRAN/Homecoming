@@ -62,6 +62,15 @@
             color: #b8963c;
         }
 
+        /* 排序框：选中文字居中，下拉选项保持左对齐 */
+        #sort-select {
+            text-align-last: center;
+        }
+
+        #sort-select option {
+            text-align: left;
+        }
+
         /* 搜索框样式 */
         .search-input {
             background: #1a1c20;
@@ -255,7 +264,7 @@
     <header class="border-b border-gray-800 px-6 py-3 flex justify-between items-center bg-[#0b0d0f] z-30 sticky top-0">
         <div class="flex items-center space-x-3">
             <a href="index.html" class="text-xl serif text-gold hover:opacity-80 transition">
-                <i class="fas fa-archway mr-2"></i>归家 · Heritage Homeward
+                <i class="fas fa-archway mr-2"></i>归乡 · Heritage Homeward
             </a>
         </div>
         <nav class="space-x-4 md:space-x-6 text-sm text-gray-400">
@@ -363,7 +372,7 @@
         <div class="flex justify-between items-center mb-4 text-xs text-gray-500">
             <span id="result-count">共 0 件文物</span>
             <select id="sort-select"
-                class="bg-[#1a1c20] border border-gray-700 text-gray-300 text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-gold cursor-pointer">
+                class="appearance-none text-center bg-[#1a1c20] border border-gray-700 text-gray-300 text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-gold cursor-pointer">
                 <option value="default">默认排序</option>
                 <option value="name-asc">名称 A-Z</option>
                 <option value="name-desc">名称 Z-A</option>
@@ -387,7 +396,8 @@
 
     <!-- ========== 页脚 ========== -->
     <footer class="border-t border-gray-800 px-6 py-4 text-center text-xs text-gray-600 mt-auto">
-        <p>☆ 数据持续补充，欢迎贡献文献与坐标。 <a href="#" class="text-gold underline">如何参与开源贡献 →</a></p>
+        <p>☆ 数据持续补充，欢迎贡献文献与坐标。 <a href="如何参与开源贡献.html" target="_blank" rel="noopener noreferrer"
+                class="text-gold underline">如何参与开源贡献 →</a></p>
     </footer>
 
     <script>
